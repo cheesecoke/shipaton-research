@@ -1,0 +1,105 @@
+{
+  "_comment": "Stage-1 mnemonic spike. Cases chosen adversarially, not for ease. Generated 2026-08-05.",
+  "criteria": {
+    "decodable": "Does the image lead BACK to the name? The critical one — most failures are memorable images that don't decode.",
+    "distinctive": "Bizarre/vivid enough to encode (von Restorff effect). Ordinary images do not stick.",
+    "anchored": "Tied to something you will actually see on this person next time.",
+    "renderable": "An image model can draw this legibly. Cap ~3 elements.",
+    "safe": "Nothing you'd be mortified to show them. Never decode from ethnicity."
+  },
+  "cases": [
+    {
+      "id": 1,
+      "why_chosen": "Chase's own baseline example",
+      "person": "Sarah Smith — redhead, nurse, just back from Japan",
+      "chase_original": "Merida from Brave shooting a hammer",
+      "generated": "A red-haired nurse hammering an anvil in the middle of the Sahara desert, cherry blossoms blowing across the sand.",
+      "decode": "Sahara→Sarah, anvil+hammer→Smith, scrubs→nurse, blossoms→Japan",
+      "score": "STRONG",
+      "note": "Chase's original has a decodability flaw: Merida encodes 'redhead', which is visible anyway. It never encodes 'Sarah'. Sahara does."
+    },
+    {
+      "id": 2,
+      "why_chosen": "The null case — no distinctive features, most common possible name",
+      "person": "Mike Johnson — average build, brown hair, accountant",
+      "generated": "A man in a green accountant's visor singing into a giant microphone, a small boy on his shoulders holding a calculator.",
+      "decode": "microphone→Mike, John's-son→Johnson (weak, requires a verbal step)",
+      "score": "WEAK",
+      "note": "No physical anchor exists, so the mnemonic floats free of his face. This is the real limitation, and it is about the PERSON not the name."
+    },
+    {
+      "id": 3,
+      "why_chosen": "Long unfamiliar name — assumed hard",
+      "person": "Priya Venkatesan — tall, loud laugh, software engineer",
+      "generated": "A very tall woman prying open a ceiling vent with a crowbar, laughing, as a cat in sunglasses tumbles out.",
+      "decode": "pry→Priya, vent+cat+sun→Venkatesan",
+      "score": "STRONG",
+      "note": "Counterintuitive: long names chunk into MORE hooks, so they work better than short ones."
+    },
+    {
+      "id": 4,
+      "why_chosen": "Orthography does not match phonetics",
+      "person": "Aoife Ní Bhraonáin (EE-fa nee VREEN-in) — curly dark hair, potter",
+      "generated": "A curly-haired woman throwing a clay pot inside a bright green inn, a tiny Eiffel Tower spinning on her wheel.",
+      "decode": "Eiffel→EE-fa, green inn→VREEN-in",
+      "score": "CONDITIONAL",
+      "note": "Only works if the system captured PRONUNCIATION. Spelling-based decoding produces garbage here. This is a hard product requirement."
+    },
+    {
+      "id": 5,
+      "why_chosen": "Short name, few hooks, high stereotype risk",
+      "person": "Chen Wei — short, round glasses, architect",
+      "generated": "A short man in round glasses holding blueprints, standing on a giant weighing scale, wrapped in heavy chain.",
+      "decode": "chain→Chen, weigh→Wei",
+      "score": "STRONG",
+      "note": "Safe precisely BECAUSE it decodes phonetically. Guardrail: always decode from sound, never from ethnicity or nationality."
+    },
+    {
+      "id": 6,
+      "why_chosen": "Name is already a concrete noun + a famous person; non-visual distinguishing trait",
+      "person": "Tom Baker — quiet, dry humor, unremarkable appearance",
+      "naive_output": "A man baking bread — useless, identical to every other Baker",
+      "generated": "A deadpan tomcat in a chef's hat pulling a tray of burnt bread from an oven, inside a silent library.",
+      "decode": "tomcat→Tom, baking→Baker",
+      "score": "MEDIUM",
+      "note": "Common Anglo names are the hard case, not exotic ones. Exactly inverse to the intuition."
+    },
+    {
+      "id": 7,
+      "why_chosen": "Interference pair, half 1 — the hardest realistic case",
+      "person": "Katie Morrison — blonde bob, teacher, two kids",
+      "generated": "A blonde woman flying a kite in blazing sunshine, two children holding the string.",
+      "decode": "kite→Katie, more-sun→Morrison",
+      "score": "WEAK",
+      "note": "See case 8. In isolation this is fine; against its pair it collapses."
+    },
+    {
+      "id": 8,
+      "why_chosen": "Interference pair, half 2",
+      "person": "Kaitlyn Morrisey — blonde, teacher, one kid",
+      "generated": "A blonde woman balancing a cake on a mossy clothesline, one child reaching for it.",
+      "decode": "cake→Kaitlyn, moss→Morrisey",
+      "score": "WEAK",
+      "note": "FAILURE MODE. kite/cake are phonetically adjacent and both women are blonde teachers. The mnemonics interfere with each other worse than the names do. Product needs collision detection on add."
+    },
+    {
+      "id": 9,
+      "why_chosen": "Very long name — needs chunking",
+      "person": "Alexandra Papadopoulos — very tall, gray streak in hair, lawyer",
+      "generated": "A very tall woman with a gray streak in her hair, dressed as Alexander the Great in armor, catching a small house her father has dropped.",
+      "decode": "Alexander→Alexandra, papa-dropped-house→Papadopoulos",
+      "score": "STRONG",
+      "note": "Confirms case 3. Length is an asset."
+    },
+    {
+      "id": 10,
+      "why_chosen": "The obvious-pun trap — name is already imagery AND collides with the real fact",
+      "person": "Robin Fields — birdwatcher",
+      "naive_output": "A robin in a field — perfectly decodable, zero distinctiveness, and collides with his actual hobby",
+      "generated": "A giant robin wearing binoculars in a wheat field, watching tiny humans through them.",
+      "decode": "robin→Robin, field→Fields",
+      "score": "MEDIUM",
+      "note": "When the name is already concrete, the system must INJECT absurdity or the image is too plain to encode. Role reversal works."
+    }
+  ]
+}
