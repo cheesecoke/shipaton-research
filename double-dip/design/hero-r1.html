@@ -1,0 +1,334 @@
+<title>Double Dip — Hero R1</title>
+<style>
+  :root {
+    --bg: #1f120d;
+    --adobe: #2a1712;
+    --salsa: #d63a2f;
+    --salsa-hi: #f0664f;
+    --salsa-deep: #8e2318;
+    --chip: #e8b64c;
+    --chip-hi: #f4d488;
+    --guac: #7fa653;
+    --queso: #e8a23f;
+    --bean: #8a5638;
+    --cream: #f5e8d8;
+    --cocoa: #b09a85;
+    --round: "SF Pro Rounded", "Nunito", -apple-system, "Segoe UI", sans-serif;
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 36px 16px;
+    box-sizing: border-box;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 110%, rgba(214,58,47,0.10), transparent 60%),
+      var(--bg);
+  }
+  .phone {
+    margin: 0;
+    width: 390px;
+    max-width: 94vw;
+    border-radius: 54px;
+    padding: 10px;
+    background: #17100b;
+    box-shadow:
+      0 0 0 1px rgba(245,232,216,0.07),
+      0 30px 80px rgba(0,0,0,0.65),
+      0 4px 18px rgba(0,0,0,0.5);
+  }
+  .screen {
+    position: relative;
+    border-radius: 44px;
+    overflow: hidden;
+    background: var(--adobe);
+  }
+  .screen svg { display: block; width: 100%; height: auto; }
+  .caption {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    color: var(--cocoa);
+    opacity: 0.6;
+    text-transform: uppercase;
+  }
+
+  /* ---- motion ---- */
+  /* the brand gag: the chip double-dips */
+  .chipDip {
+    animation: doubledip 5.2s cubic-bezier(0.34,1.4,0.5,1) infinite;
+    transform-origin: 258px 258px;
+  }
+  @keyframes doubledip {
+    0%, 12%       { transform: translateY(0) rotate(0deg); }
+    20%           { transform: translateY(34px) rotate(6deg); }   /* dip one */
+    30%           { transform: translateY(6px) rotate(-2deg); }
+    38%           { transform: translateY(38px) rotate(8deg); }   /* dip two — the move */
+    50%           { transform: translateY(0) rotate(0deg); }
+    100%          { transform: translateY(0) rotate(0deg); }
+  }
+  .splash {
+    opacity: 0;
+    animation: splash 5.2s ease-out infinite;
+    transform-origin: 195px 452px;
+  }
+  @keyframes splash {
+    0%, 36% { opacity: 0; transform: scale(0.6); }
+    42%     { opacity: 0.85; transform: scale(1); }
+    58%     { opacity: 0; transform: scale(1.35); }
+    100%    { opacity: 0; }
+  }
+  .ripple {
+    animation: ripple 5.2s ease-out infinite;
+    transform-origin: 195px 470px;
+  }
+  @keyframes ripple {
+    0%, 18% { transform: scale(1); }
+    24%     { transform: scale(1.02, 1.05); }
+    32%     { transform: scale(1); }
+    40%     { transform: scale(1.03, 1.06); }
+    52%     { transform: scale(1); }
+    100%    { transform: scale(1); }
+  }
+  /* ambient point crumbs drifting into the bowl */
+  .crumb  { animation: crumb 4.2s ease-in infinite; }
+  .crumb2 { animation: crumb 4.2s ease-in 1.5s infinite; }
+  .crumb3 { animation: crumb 4.2s ease-in 2.8s infinite; }
+  @keyframes crumb {
+    0%   { opacity: 0; transform: translate(0, 0); }
+    12%  { opacity: 0.9; }
+    70%  { opacity: 0.8; }
+    100% { opacity: 0; transform: translate(-26px, 96px); }
+  }
+  .steam {
+    animation: steam 7s ease-in-out infinite alternate;
+  }
+  @keyframes steam { to { transform: translateY(-4px); } }
+  .pulse { animation: pulse 2.6s ease-in-out infinite alternate; transform-origin: 195px 646px; }
+  @keyframes pulse { to { transform: scale(1.015); } }
+
+  .reveal { opacity: 0; animation: arrive 0.9s cubic-bezier(0.22,1,0.36,1) forwards; }
+  .r1 { animation-delay: 0.10s; }
+  .r2 { animation-delay: 0.28s; }
+  .r3 { animation-delay: 0.46s; }
+  .r4 { animation-delay: 0.66s; }
+  .r5 { animation-delay: 0.86s; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chipDip, .splash, .ripple, .crumb, .crumb2, .crumb3, .steam, .pulse { animation: none; }
+    .reveal { animation: none; opacity: 1; }
+  }
+</style>
+
+<figure class="phone">
+  <div class="screen">
+    <svg viewBox="0 0 390 844" role="img" aria-label="Double Dip home: your points salsa bowl, mid double-dip">
+      <defs>
+        <radialGradient id="salsaFill" cx="0.42" cy="0.30" r="1.0">
+          <stop offset="0%"  stop-color="#f0664f"/>
+          <stop offset="45%" stop-color="#d63a2f"/>
+          <stop offset="100%" stop-color="#8e2318"/>
+        </radialGradient>
+        <linearGradient id="bowlFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"  stop-color="#3a2318"/>
+          <stop offset="100%" stop-color="#241209"/>
+        </linearGradient>
+        <linearGradient id="chipFill" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%"  stop-color="#f4d488"/>
+          <stop offset="55%" stop-color="#e8b64c"/>
+          <stop offset="100%" stop-color="#c98f2e"/>
+        </linearGradient>
+        <radialGradient id="guacFill" cx="0.4" cy="0.32" r="0.9">
+          <stop offset="0%" stop-color="#a3c473"/>
+          <stop offset="100%" stop-color="#5c7a3a"/>
+        </radialGradient>
+        <radialGradient id="quesoFill" cx="0.4" cy="0.32" r="0.9">
+          <stop offset="0%" stop-color="#f4c56a"/>
+          <stop offset="100%" stop-color="#c07d26"/>
+        </radialGradient>
+        <radialGradient id="beanFill" cx="0.4" cy="0.32" r="0.9">
+          <stop offset="0%" stop-color="#a06a44"/>
+          <stop offset="100%" stop-color="#5e3620"/>
+        </radialGradient>
+        <radialGradient id="salsaSmall" cx="0.4" cy="0.32" r="0.9">
+          <stop offset="0%" stop-color="#ef5f48"/>
+          <stop offset="100%" stop-color="#96261a"/>
+        </radialGradient>
+        <filter id="softDrop" x="-40%" y="-40%" width="180%" height="180%">
+          <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+        </filter>
+        <filter id="softDropSm" x="-40%" y="-40%" width="180%" height="180%">
+          <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.3"/>
+        </filter>
+        <filter id="warmGlow" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="28"/>
+        </filter>
+        <filter id="grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0"/>
+          <feComposite operator="in" in2="SourceGraphic"/>
+        </filter>
+        <filter id="chunky" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04 0.05" numOctaves="2" seed="9" result="t"/>
+          <feDisplacementMap in="SourceGraphic" in2="t" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <clipPath id="clipSalsa"><ellipse cx="195" cy="470" rx="118" ry="40"/></clipPath>
+      </defs>
+
+      <!-- warm room -->
+      <rect width="390" height="844" fill="#2a1712"/>
+      <ellipse cx="195" cy="480" rx="220" ry="150" fill="#d63a2f" opacity="0.10" filter="url(#warmGlow)"/>
+      <ellipse cx="195" cy="90" rx="260" ry="120" fill="#e8b64c" opacity="0.05" filter="url(#warmGlow)"/>
+
+      <!-- header -->
+      <g class="reveal r1">
+        <text x="34" y="64" font-family="SF Pro Rounded, Nunito, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#b09a85">Hey Chase —</text>
+        <text x="34" y="88" font-family="SF Pro Rounded, Nunito, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#f5e8d8">salsa’s fresh. <tspan fill="#e8b64c">Go ahead, double dip.</tspan></text>
+        <g transform="translate(340,58)">
+          <circle r="16" fill="#3a2318"/>
+          <text y="5" text-anchor="middle" font-size="14">🌶️</text>
+        </g>
+      </g>
+
+      <!-- number as hero -->
+      <g class="reveal r2">
+        <text x="195" y="182" text-anchor="middle" font-family="SF Pro Rounded, Nunito, -apple-system, sans-serif" font-size="64" font-weight="900" fill="#f5e8d8" letter-spacing="-1">12,480</text>
+        <text x="195" y="208" text-anchor="middle" font-family="SF Pro Rounded, Nunito, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="4" fill="#b09a85">CHIPS BANKED</text>
+        <g transform="translate(195,238)">
+          <rect x="-64" y="-15" width="128" height="30" rx="15" fill="#3a2318"/>
+          <text y="5" text-anchor="middle" font-family="SF Pro Rounded, Nunito, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#8fbf5f">+86 today</text>
+        </g>
+      </g>
+
+      <!-- ambient crumbs drifting into the bowl -->
+      <g fill="#e8b64c">
+        <g class="crumb"><path d="M 300 330 l 10 0 l -5 9 z"/>
+          <text x="316" y="338" font-family="SF Pro Rounded, Nunito, sans-serif" font-size="11" font-weight="800" fill="#b09a85">+14</text></g>
+        <g class="crumb2"><path d="M 84 340 l 9 0 l -4.5 8 z"/>
+          <text x="40" y="348" font-family="SF Pro Rounded, Nunito, sans-serif" font-size="11" font-weight="800" fill="#b09a85">+9</text></g>
+        <g class="crumb3"><path d="M 270 310 l 8 0 l -4 7 z"/></g>
+      </g>
+
+      <!-- the bowl -->
+      <g class="reveal r2">
+        <g filter="url(#softDrop)">
+          <path d="M 62 470 Q 62 552 195 556 Q 328 552 328 470 L 328 462 L 62 462 Z" fill="url(#bowlFill)"/>
+          <ellipse cx="195" cy="464" rx="133" ry="46" fill="#4a2c1c"/>
+          <ellipse cx="195" cy="462" rx="133" ry="46" fill="none" stroke="#5e3a24" stroke-width="3"/>
+        </g>
+        <!-- salsa -->
+        <g class="ripple">
+          <ellipse cx="195" cy="466" rx="118" ry="40" fill="url(#salsaFill)"/>
+          <g clip-path="url(#clipSalsa)" filter="url(#chunky)">
+            <ellipse cx="150" cy="458" rx="26" ry="9"  fill="#f0664f" opacity="0.5"/>
+            <ellipse cx="238" cy="472" rx="30" ry="10" fill="#8e2318" opacity="0.55"/>
+            <ellipse cx="196" cy="482" rx="22" ry="8"  fill="#f2937e" opacity="0.35"/>
+            <ellipse cx="170" cy="474" rx="7" ry="3.5" fill="#5c7a3a" opacity="0.8"/>
+            <ellipse cx="230" cy="456" rx="6" ry="3"   fill="#5c7a3a" opacity="0.7"/>
+            <ellipse cx="205" cy="452" rx="5" ry="2.6" fill="#f4d488" opacity="0.65"/>
+            <ellipse cx="140" cy="478" rx="5" ry="2.6" fill="#f4d488" opacity="0.5"/>
+          </g>
+          <ellipse cx="160" cy="452" rx="34" ry="10" fill="#ffffff" opacity="0.14"/>
+        </g>
+        <!-- splash on dip -->
+        <g class="splash" fill="#e8543f">
+          <circle cx="160" cy="450" r="4"/>
+          <circle cx="238" cy="446" r="3"/>
+          <circle cx="205" cy="440" r="2.5"/>
+        </g>
+      </g>
+
+      <!-- the chip, mid double-dip -->
+      <g class="chipDip">
+        <g filter="url(#softDropSm)">
+          <g transform="rotate(24 236 320)">
+            <path d="M 236 268 L 300 372 L 172 372 Z" fill="url(#chipFill)"/>
+            <path d="M 236 268 L 300 372 L 172 372 Z" fill="none" stroke="#c98f2e" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M 220 306 Q 236 300 252 306" stroke="#c98f2e" stroke-width="2" fill="none" opacity="0.5"/>
+            <path d="M 208 332 Q 236 324 264 332" stroke="#c98f2e" stroke-width="2" fill="none" opacity="0.4"/>
+            <circle cx="226" cy="318" r="1.8" fill="#a8751f" opacity="0.6"/>
+            <circle cx="248" cy="340" r="1.6" fill="#a8751f" opacity="0.5"/>
+            <circle cx="218" cy="352" r="1.7" fill="#a8751f" opacity="0.5"/>
+            <!-- salsa already on the tip: the first dip happened -->
+            <path d="M 200 364 L 272 364 L 264 372 L 208 372 Z" fill="#d63a2f"/>
+            <path d="M 206 364 Q 212 356 220 363 Q 232 352 244 362 Q 254 355 262 364" fill="#d63a2f"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- your dips = your cards -->
+      <g class="reveal r3">
+        <text x="34" y="586" font-family="SF Pro Rounded, Nunito, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="3" fill="#b09a85">YOUR DIPS</text>
+        <g filter="url(#softDropSm)">
+          <g transform="translate(72,626)">
+            <ellipse cx="0" cy="8" rx="34" ry="13" fill="#3a2318"/>
+            <ellipse cx="0" cy="2" rx="28" ry="10" fill="url(#salsaSmall)"/>
+            <text y="38" text-anchor="middle" font-family="SF Pro Rounded, Nunito, sans-serif" font-size="10.5" font-weight="700" fill="#f5e8d8" opacity="0.85">Chase ··4421</text>
+            <text y="52" text-anchor="middle" font-family="SF Pro Rounded, Nunito, sans-serif" font-size="10" font-weight="800" fill="#8fbf5f">+41</text>
+          </g>
+          <g transform="translate(154,626)">
+            <ellipse cx="0" cy="8" rx="34" ry="13" fill="#3a2318"/>
+            <ellipse cx="0" cy="2" rx="28" ry="10" fill="url(#quesoFill)"/>
+            <text y="38" text-anchor="middle" font-family="SF Pro Rounded, Nunito, sans-serif" font-size="10.5" font-weight="700" fill="#f5e8d8" opacity="0.85">Amex ··9003</text>
+            <text y="52" text-anchor="middle" font-family="SF Pro Rounded, Nunito, sans-serif" font-size="10" font-weight="800" fill="#8fbf5f">+28</text>
+          </g>
+          <g transform="translate(236,626)">
+            <ellipse cx="0" cy="8" rx="34" ry="13" fill="#3a2318"/>
+            <ellipse cx="0" cy="2" rx="28" ry="10" fill="url(#guacFill)"/>
+            <text y="38" text-anchor="middle" font-family="SF Pro Rounded, Nunito, sans-serif" font-size="10.5" font-weight="700" fill="#f5e8d8" opacity="0.85">Visa ··7188</text>
+            <text y="52" text-anchor="middle" font-family="SF Pro Rounded, Nunito, sans-serif" font-size="10" font-weight="800" fill="#8fbf5f">+17</text>
+          </g>
+          <g transform="translate(318,626)">
+            <ellipse cx="0" cy="8" rx="34" ry="13" fill="#3a2318"/>
+            <ellipse cx="0" cy="2" rx="28" ry="10" fill="url(#beanFill)"/>
+            <text y="38" text-anchor="middle" font-family="SF Pro Rounded, Nunito, sans-serif" font-size="10.5" font-weight="700" fill="#f5e8d8" opacity="0.85">Disc ··2210</text>
+            <text y="52" text-anchor="middle" font-family="SF Pro Rounded, Nunito, sans-serif" font-size="10" font-weight="800" fill="#b09a85">+0</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- boost: the guac moment (the revenue engine gets the shine) -->
+      <g class="reveal r4">
+        <g filter="url(#softDropSm)">
+          <rect x="34" y="700" width="322" height="62" rx="20" fill="#33402a"/>
+          <rect x="34" y="700" width="322" height="62" rx="20" fill="none" stroke="#7fa653" stroke-width="1.5" opacity="0.6"/>
+        </g>
+        <ellipse cx="66" cy="731" rx="17" ry="13" fill="url(#guacFill)"/>
+        <ellipse cx="60" cy="727" rx="6" ry="4" fill="#c9e09a" opacity="0.7"/>
+        <text x="94" y="726" font-family="SF Pro Rounded, Nunito, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#f5e8d8">Nike · 5× chips today</text>
+        <text x="94" y="744" font-family="SF Pro Rounded, Nunito, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#a3c473">guac’s on us — shop through Double Dip</text>
+        <g transform="translate(332,731)">
+          <circle r="14" fill="#7fa653"/>
+          <path d="M -4 0 h 8 M 1 -4 l 4 4 l -4 4" stroke="#1f120d" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+
+      <!-- Friday platter: the draw -->
+      <g class="reveal r5 pulse">
+        <g filter="url(#softDropSm)">
+          <rect x="34" y="776" width="322" height="50" rx="18" fill="#3a2318"/>
+        </g>
+        <g class="steam" stroke="#b09a85" stroke-width="1.6" fill="none" opacity="0.5" stroke-linecap="round">
+          <path d="M 60 800 q 3 -6 0 -11"/>
+          <path d="M 68 802 q 3 -7 0 -13"/>
+          <path d="M 76 800 q 3 -6 0 -11"/>
+        </g>
+        <text x="94" y="797" font-family="SF Pro Rounded, Nunito, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#f5e8d8">Party Platter Friday</text>
+        <text x="94" y="813" font-family="SF Pro Rounded, Nunito, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#b09a85">$2,500 pool · in 2 days</text>
+        <g transform="translate(322,801)">
+          <rect x="-38" y="-14" width="76" height="28" rx="14" fill="#d63a2f"/>
+          <text y="4.5" text-anchor="middle" font-family="SF Pro Rounded, Nunito, sans-serif" font-size="11.5" font-weight="800" fill="#f5e8d8">3 entries</text>
+        </g>
+      </g>
+
+      <!-- warm grain + vignette -->
+      <rect width="390" height="844" filter="url(#grain)" opacity="0.05"/>
+    </svg>
+  </div>
+</figure>
+<figcaption class="caption">double dip · 01 hero — chips &amp; salsa · r1</figcaption>

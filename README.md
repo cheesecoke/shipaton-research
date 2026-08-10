@@ -12,6 +12,7 @@ Specs follow the gates of [`app-kickoff-framework`](https://github.com/j1mtones/
 |---|---|---|
 | [**One Rep Simplicity**](./one-rep/) | A trainer in your pocket who knows when you'll actually move — one rep starts it, the tally keeps everything, the number only goes up | Gates 1–4 complete (brief · core value loop · monetization · [mood board](./one-rep/mood-board.html)). Gate 5 (Product Requirements) next |
 | [**Orbit**](./orbit/) | A private memory aid for the people in your life — planets, check-in orbits, and AI visual mnemonics | Framework not yet run. Description + research notes ready as Gate 1 input; mnemonic spike Stage 1 done, [Stage 2 runnable](./orbit/spike-mnemonic/) |
+| [**Double Dip**](./double-dip/) | A points layer that sits above every credit card you own — every purchase earns, partner purchases earn double | Gate 1 grill in progress (funding model + Shipaton/RevenueCat fit flagged, fixes proposed in [research notes](./double-dip/RESEARCH-NOTES.md)); [theme candidates](./double-dip/THEMES.md) + [chips-&-salsa hero mock](./double-dip/design/hero-r1.html) |
 
 ## Reading order (per idea)
 
