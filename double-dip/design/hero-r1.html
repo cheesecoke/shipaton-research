@@ -65,21 +65,21 @@
   }
   @keyframes doubledip {
     0%, 12%       { transform: translateY(0) rotate(0deg); }
-    20%           { transform: translateY(34px) rotate(6deg); }   /* dip one */
-    30%           { transform: translateY(6px) rotate(-2deg); }
-    38%           { transform: translateY(38px) rotate(8deg); }   /* dip two — the move */
-    50%           { transform: translateY(0) rotate(0deg); }
+    21%           { transform: translateY(58px) rotate(8deg); }   /* dip one — tip under the surface */
+    31%           { transform: translateY(10px) rotate(-3deg); }
+    39%           { transform: translateY(72px) rotate(11deg); }  /* dip two — deeper, the move */
+    52%           { transform: translateY(0) rotate(0deg); }
     100%          { transform: translateY(0) rotate(0deg); }
   }
   .splash {
     opacity: 0;
     animation: splash 5.2s ease-out infinite;
-    transform-origin: 195px 452px;
+    transform-origin: 262px 442px;
   }
   @keyframes splash {
-    0%, 36% { opacity: 0; transform: scale(0.6); }
-    42%     { opacity: 0.85; transform: scale(1); }
-    58%     { opacity: 0; transform: scale(1.35); }
+    0%, 37% { opacity: 0; transform: scale(0.6); }
+    43%     { opacity: 0.85; transform: scale(1) translateY(-6px); }
+    58%     { opacity: 0; transform: scale(1.35) translateY(-14px); }
     100%    { opacity: 0; }
   }
   .ripple {
@@ -178,6 +178,7 @@
           <feDisplacementMap in="SourceGraphic" in2="t" scale="4" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
         <clipPath id="clipSalsa"><ellipse cx="195" cy="470" rx="118" ry="40"/></clipPath>
+        <clipPath id="clipFront"><rect x="60" y="460" width="270" height="60"/></clipPath>
       </defs>
 
       <!-- warm room -->
@@ -214,14 +215,13 @@
         <g class="crumb3"><path d="M 270 310 l 8 0 l -4 7 z"/></g>
       </g>
 
-      <!-- the bowl -->
+      <!-- the bowl + full salsa surface (chip sits in FRONT of this) -->
       <g class="reveal r2">
         <g filter="url(#softDrop)">
           <path d="M 62 470 Q 62 552 195 556 Q 328 552 328 470 L 328 462 L 62 462 Z" fill="url(#bowlFill)"/>
           <ellipse cx="195" cy="464" rx="133" ry="46" fill="#4a2c1c"/>
           <ellipse cx="195" cy="462" rx="133" ry="46" fill="none" stroke="#5e3a24" stroke-width="3"/>
         </g>
-        <!-- salsa -->
         <g class="ripple">
           <ellipse cx="195" cy="466" rx="118" ry="40" fill="url(#salsaFill)"/>
           <g clip-path="url(#clipSalsa)" filter="url(#chunky)">
@@ -235,18 +235,13 @@
           </g>
           <ellipse cx="160" cy="452" rx="34" ry="10" fill="#ffffff" opacity="0.14"/>
         </g>
-        <!-- splash on dip -->
-        <g class="splash" fill="#e8543f">
-          <circle cx="160" cy="450" r="4"/>
-          <circle cx="238" cy="446" r="3"/>
-          <circle cx="205" cy="440" r="2.5"/>
-        </g>
       </g>
 
-      <!-- the chip, mid double-dip -->
+      <!-- the chip: in front of the surface, behind the front lip -->
+      <g class="reveal r2">
       <g class="chipDip">
         <g filter="url(#softDropSm)">
-          <g transform="rotate(24 236 320)">
+          <g transform="translate(0,26) rotate(24 236 320)">
             <path d="M 236 268 L 300 372 L 172 372 Z" fill="url(#chipFill)"/>
             <path d="M 236 268 L 300 372 L 172 372 Z" fill="none" stroke="#c98f2e" stroke-width="2.5" stroke-linejoin="round"/>
             <path d="M 220 306 Q 236 300 252 306" stroke="#c98f2e" stroke-width="2" fill="none" opacity="0.5"/>
@@ -258,6 +253,28 @@
             <path d="M 200 364 L 272 364 L 264 372 L 208 372 Z" fill="#d63a2f"/>
             <path d="M 206 364 Q 212 356 220 363 Q 232 352 244 362 Q 254 355 262 364" fill="#d63a2f"/>
           </g>
+        </g>
+      </g>
+      </g>
+
+      <!-- front lip of salsa: the slice below the entry line, drawn OVER the chip — this is what it dips into -->
+      <g class="reveal r2">
+        <g class="ripple">
+          <g clip-path="url(#clipFront)">
+            <ellipse cx="195" cy="466" rx="118" ry="40" fill="url(#salsaFill)"/>
+            <g clip-path="url(#clipSalsa)" filter="url(#chunky)">
+              <ellipse cx="238" cy="472" rx="30" ry="10" fill="#8e2318" opacity="0.55"/>
+              <ellipse cx="196" cy="482" rx="22" ry="8"  fill="#f2937e" opacity="0.35"/>
+              <ellipse cx="170" cy="474" rx="7" ry="3.5" fill="#5c7a3a" opacity="0.8"/>
+              <ellipse cx="140" cy="478" rx="5" ry="2.6" fill="#f4d488" opacity="0.5"/>
+            </g>
+          </g>
+        </g>
+        <!-- splash on dip, at the entry point -->
+        <g class="splash" fill="#e8543f">
+          <circle cx="262" cy="446" r="4"/>
+          <circle cx="284" cy="452" r="3"/>
+          <circle cx="248" cy="442" r="2.5"/>
         </g>
       </g>
 
